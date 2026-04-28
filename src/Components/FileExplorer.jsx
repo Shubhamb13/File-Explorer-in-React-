@@ -1,18 +1,15 @@
-import React from 'react'
-import Folder from './Folder';
+import Folder from "./Folder";
 
-const FileExplorer = ({data,setFileSystem,setSelectedNode}) => {
-    // console.log(data);
+const FileExplorer = ({ data, setFileSystem, setSelectedNode }) => {
   return (
-    <div className=''>
-        <Folder
+    <div className="">
+      <Folder
         node={data}
         setSelectedNode={setSelectedNode}
         setFileSystem={setFileSystem}
-        />
-
+      />
     </div>
-  )
-}
+  );
+};
 
-export default FileExplorer
+export default FileExplorer;

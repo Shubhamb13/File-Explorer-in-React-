@@ -1,9 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 let idCounter = 100;
 const Folder = ({ node, setFileSystem, setSelectedNode }) => {
   const [isOpen, setIsOpen] = useState(false);
-  console.log(node);
 
   const handlSelect = () => {
     setSelectedNode(node);
@@ -35,26 +34,28 @@ const Folder = ({ node, setFileSystem, setSelectedNode }) => {
     };
   };
 
+  //Rename node
   const renamaNode = (tree, id, newname) => {
     if (tree.id === id) return { ...tree, name: newname };
 
-    return{
-        ...tree,
-        children:tree.children?.map((child)=>
-            renamaNode(child,id,newname)
-        )
-    }
+    return {
+      ...tree,
+      children: tree.children?.map((child) => renamaNode(child, id, newname)),
+    };
   };
+
+  const isFolder = node.type === "folder";
+
   return (
     <div className="ml-4">
       <div onClick={handlSelect} className="flex cursor-pointer ml-2">
         {node.type === "folder" ? "📁" : "📄"} {node.name}
       </div>
-      <div className="ml-6 mt-1">
-        {node.type === "folder" && (
+      <div className="ml-6 mt-1 flex gap-2">
+        {isFolder && (
           <>
             <button
-            className="bg-blue-500 px-2 rounded text-white"
+              className="bg-blue-500 px-2 rounded text-white"
               onClick={() => {
                 const name = prompt("enter file name");
                 if (!name) return;
@@ -72,23 +73,24 @@ const Folder = ({ node, setFileSystem, setSelectedNode }) => {
             </button>
           </>
         )}
-      </div>
-      <button
-      className="bg-green-400 px-2 rounded text-white mt-2 mr-2"
-        onClick={() => {
-          const newname = prompt("enter new name");
-          if (!newname) return;
-          setFileSystem((prev) => renamaNode(prev, node.id, newname));
-        }}
-      >
-        Rename
-      </button>
+        <button
+          className="bg-green-400 px-2 rounded text-white"
+          onClick={() => {
+            const newname = prompt("enter new name");
+            if (!newname) return;
+            setFileSystem((prev) => renamaNode(prev, node.id, newname));
+          }}
+        >
+          Rename
+        </button>
 
-      <button className="bg-red-500 px-2 rounded text-white"
-        onClick={() => setFileSystem((prev) => deleteNode(prev, node.id))}
-      >
-        Delete
-      </button>
+        <button
+          className="bg-red-500 px-2 rounded text-white"
+          onClick={() => setFileSystem((prev) => deleteNode(prev, node.id))}
+        >
+          Delete
+        </button>
+      </div>
       {isOpen &&
         node.children?.map((child) => (
           <Folder
